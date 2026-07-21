@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지자체 예산 신청 심사 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="doc-code">문서번호 제2026-심사-01호</span>
+      <span class="doc-date" id="todayDate"></span>
+    </div>
+    <div class="masthead-main">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="56" height="56">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="50" y="58" text-anchor="middle" font-size="26" fill="currentColor" font-family="'Noto Serif KR', serif" font-weight="900">審</text>
+        </svg>
+      </div>
+      <div class="masthead-text">
+        <p class="eyebrow">지방재정 특별교부세 · 자동 심사 시스템</p>
+        <h1>지자체 예산 신청 심사 결과</h1>
+        <p class="rule-line">한도액 = 인구수 × 10&nbsp;&nbsp;|&nbsp;&nbsp;신청액이 한도액을 초과하면 반려, 이하이면 승인</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="심사 결과 요약">
+    <div class="stat-card approve">
+      <span class="stat-label">승인 건수</span>
+      <span class="stat-value" id="approveCount">0</span>
+      <span class="stat-unit">건</span>
+    </div>
+    <div class="stat-card reject">
+      <span class="stat-label">반려 건수</span>
+      <span class="stat-value" id="rejectCount">0</span>
+      <span class="stat-unit">건</span>
+    </div>
+    <div class="stat-card total">
+      <span class="stat-label">승인 신청액 합계</span>
+      <span class="stat-value" id="approveSum">0</span>
+      <span class="stat-unit">원</span>
+    </div>
+  </section>
+
+  <section class="ledger-wrap" aria-label="지자체별 심사 명세">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th class="col-num">연번</th>
+          <th>지자체명</th>
+          <th>인구수</th>
+          <th>신청액</th>
+          <th>한도액</th>
+          <th class="col-verdict">판정</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody">
+        <tr><td colspan="6" class="loading">신청 목록을 불러오는 중입니다…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="page-footer">
+    <p>본 판정 결과는 제출된 신청 자료를 기준으로 자동 산출되었으며, 최종 승인 여부는 소관 부서 검토 후 확정됩니다.</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
